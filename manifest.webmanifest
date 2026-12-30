@@ -1,0 +1,12 @@
+{
+  "name": "Norway Frikort & Egenandel Calculator (2026)",
+  "short_name": "NO Frikort",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#f4f6f8",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

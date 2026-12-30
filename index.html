@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="nb" data-region="NO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="description" content="Norway 2026 Frikort for helsetjenester calculator: NOK 3,278 annual cap, 60% / NOK 400 Blå resept per dispensing, 1 Aug 2026 under-18 exemption, <=26 mental health, minstepensjonist, yrkesskade &amp; automatic refund — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Norway Frikort &amp; Healthcare Co-Payment Cap Calculator (2026)">
+  <meta property="og:description" content="Exact BigInt integer-øre 2026 Norway Frikort calculator (NOK 3,278 cap, Blå resept 60% / NOK 400, 1 Aug 2026 <18 exemption, paid refund vs post-cap waiver) 100% offline.">
+  <title>Frikort- og egenandelskalkulator (2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="NO">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+          <strong id="appTitle" data-text="appTitle">Frikort- og egenandelskalkulator</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">NO · 2026 · 3 278 kr</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Reglene for 2026 gjelder t.o.m. 31.12.2026. Kontroller gjeldende egenandelstak og satser for nytt år på helsenorge.no.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Lagrede innstillinger hadde et uleselig eller nyere format. Kjører med trygge standardverdier.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Tilbakestill lagrede data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Uventet feil. Tilbakestill feltene eller last siden på nytt.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Nullstill</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultat</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inndata</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Detaljer</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Gjenstår til frikort for helsetjenester (tak 3 278 kr)</span>
+          <span id="statusPill" class="status-pill" data-status="info">Under frikorttaket</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">1 745,00 kr</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">1 533,00 kr av 3 278,00 kr (46,8 %)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barQualifyingLabel">Godkjent (før tak)</span>
+            <div class="bar-track"><span id="barQualFill" class="bar-fill is-winner"></span></div>
+            <strong id="barQualVal" class="bar-val num accent-text" dir="ltr">1 533,00 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barOutOfPocketLabel">Egenandel mot tak</span>
+            <div class="bar-track"><span id="barCapFill" class="bar-fill is-net"></span></div>
+            <strong id="barCapVal" class="bar-val num" dir="ltr">1 533,00 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barRefundLabel">Auto-refusjon</span>
+            <div class="bar-track"><span id="barRefundFill" class="bar-fill is-info"></span></div>
+            <strong id="barRefundVal" class="bar-val num" dir="ltr">0,00 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNonQualLabel">Ikke-godkjent</span>
+            <div class="bar-track"><span id="barNonQualFill" class="bar-fill is-warn"></span></div>
+            <strong id="barNonQualVal" class="bar-val num" dir="ltr">0,00 kr</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiOutOfPocketLabel">Egenandel mot taket</span>
+            <strong id="kpiCapOut" class="num accent-text" dir="ltr">1 533,00 kr</strong>
+            <small id="kpiCapSub" class="cell-sub num" dir="ltr">Tak 3 278,00 kr</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRefundLabel">Automatisk refusjon</span>
+            <strong id="kpiRefundOut" class="num accent-text" dir="ltr">0,00 kr</strong>
+            <small id="kpiRefundSub" class="cell-sub num" dir="ltr">Ingen minstegrense</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiWaivedLabel">Spart etter tak / fritak</span>
+            <strong id="kpiWaivedOut" class="num" dir="ltr">0,00 kr</strong>
+            <small id="kpiWaivedSub" class="cell-sub num" dir="ltr">Ikke kontantrefusjon</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiGrandTotalLabel">Samlet egenbetaling</span>
+            <strong id="kpiGrandOut" class="num" dir="ltr">1 533,00 kr</strong>
+            <small id="kpiGrandSub" class="cell-sub num" dir="ltr">Inkl. ikke-godkjent</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Fordeling av egenandeler, fritak og blå resept (2026)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Regelsett</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowGpLabel">Fastlege, legevakt, lab &amp; røntgen</td>
+                <td id="rowGpOut" class="num" dir="ltr">833,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowHospitalLabel">Poliklinikk &amp; bildediagnostikk</td>
+                <td id="rowHospitalOut" class="num" dir="ltr">0,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowMentalPhysioLabel">Psykisk helse, fysio &amp; pasientreiser</td>
+                <td id="rowMentalPhysioOut" class="num" dir="ltr">0,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowBlaaLabel">Blå resept (60 %, maks 400 kr/utlev.)</td>
+                <td id="rowBlaaOut" class="num" dir="ltr">700,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowExemptLabel">Lovpålagt fritak spart</td>
+                <td id="rowExemptOut" class="num" dir="ltr">0,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowNonQualLabel">Teller ikke mot frikort</td>
+                <td id="rowNonQualOut" class="num" dir="ltr">0,00 kr</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Kopier sammendrag</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Eksporter CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Skriv ut A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Del</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Inkluder tall</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Pasientprofil, tjenester og blå resept (2026)</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Nullstill</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick Scenarios">
+          <button id="presetRoutineBtn" type="button" class="chip-btn is-active" data-text="presetRoutine">Standard (1 533 kr)</button>
+          <button id="presetExceedsBtn" type="button" class="chip-btn" data-text="presetExceeds">Over tak (+refusjon)</button>
+          <button id="presetYouth26Btn" type="button" class="chip-btn" data-text="presetYouth26">Ung ≤26 (psyk.)</button>
+          <button id="presetMinsteBtn" type="button" class="chip-btn" data-text="presetMinste">Minstepensjonist</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="birthYearLabel">Fødselsår (1900–2026)</span>
+            <input id="birthYearIn" type="text" inputmode="numeric" autocomplete="off" value="1985" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="ageBandLabel">Aldersgruppe</span>
+            <select id="ageBandIn">
+              <option value="adult_18_plus" selected data-text="ageAdult">18 år og eldre</option>
+              <option value="age_16_17" data-text="age1617">16–17 år</option>
+              <option value="under_16" data-text="ageUnder16">Under 16 år</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="servicePeriodLabel">Periode i 2026</span>
+            <select id="servicePeriodIn">
+              <option value="post_2026_08_01" selected data-text="periodPostAug">Fra 1. aug 2026 (&lt;18 fri)</option>
+              <option value="pre_2026_08_01" data-text="periodPreAug">Jan–jul 2026 (&lt;16 fri)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="paymentModeLabel">Status nye besøk</span>
+            <select id="newVisitsPaymentModeIn">
+              <option value="paid" selected data-text="modePaid">Allerede betalt (refusjon)</option>
+              <option value="planned" data-text="modePlanned">Planlagt (fritak over tak)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="priorYtdLabel">Tidligere betalt i 2026 (kr)</span>
+            <input id="priorYtdPaidNokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="holdsFrikortLabel">Har allerede frikort?</span>
+            <select id="alreadyHoldsFrikortIn">
+              <option value="0" selected data-text="noOption">Nei</option>
+              <option value="1" data-text="yesOption">Ja</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="minsteLabel">Minstepensjonist (blå resept)?</span>
+            <select id="isMinstepensjonistIn">
+              <option value="0" selected data-text="noOption">Nei</option>
+              <option value="1" data-text="yesOption">Ja</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="yrkesskadeLabel">Godkjent yrkesskade (§ 5-25, kun skaderelatert)?</span>
+            <select id="yrkesskadeExemptIn">
+              <option value="0" selected data-text="noOption">Nei</option>
+              <option value="1" data-text="yesOption">Ja</option>
+            </select>
+          </label>
+        </div>
+
+        <details id="gpDetails" class="sub-panel" open>
+          <summary data-text="gpSectionTitle">Fastlege, legevakt, lab og røntgen</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="gpDayLabel">Allmennlege dag / e-kons. (179 kr)</span>
+              <input id="gpDayCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="gpEveningLabel">Allmennlege kveld / legevakt (301 kr)</span>
+              <input id="gpEveningCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="gpSpecDayLabel">Spesialist allmennmed. dag (235 kr)</span>
+              <input id="gpSpecDayCountIn" type="text" inputmode="numeric" autocomplete="off" value="3" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="gpSpecEveningLabel">Spesialist allmennmed. kveld (357 kr)</span>
+              <input id="gpSpecEveningCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="labTestLabel">Laboratorieprøver (64 kr)</span>
+              <input id="labTestCountIn" type="text" inputmode="numeric" autocomplete="off" value="2" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="gpXrayLabel">Røntgen hos lege (287 kr)</span>
+              <input id="gpXrayCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="blaaDetails" class="sub-panel" open>
+          <summary data-text="blaaSectionTitle">Blå resept 2026 (60 %, maks 400 kr per utlevering)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="blaa1Label">Utlevering 1 — grunnlag / trinnpris (kr)</span>
+              <input id="blaaDispensing1NokIn" type="text" inputmode="decimal" autocomplete="off" value="500.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="blaa2Label">Utlevering 2 — grunnlag / trinnpris (kr)</span>
+              <input id="blaaDispensing2NokIn" type="text" inputmode="decimal" autocomplete="off" value="900.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="blaa3Label">Utlevering 3 — grunnlag / trinnpris (kr)</span>
+              <input id="blaaDispensing3NokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="blaa4Label">Utlevering 4 — grunnlag / trinnpris (kr)</span>
+              <input id="blaaDispensing4NokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field span-2">
+              <span data-text="blaaCappedLabel">Flere utleveringer ≥ 666,67 kr (antall à 400 kr)</span>
+              <input id="blaaCappedCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="hospitalDetails" class="sub-panel">
+          <summary data-text="hospitalSectionTitle">Sykehus, psykisk helse, fysio &amp; reise</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="outpatientSomaticLabel">Somatisk poliklinikk (443 kr)</span>
+              <input id="outpatientSomaticCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="hospitalImagingLabel">Poliklinikk røntgen/UL (387 kr)</span>
+              <input id="hospitalImagingCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="mhStdLabel">Psykisk helse / psykolog std. (443 kr)</span>
+              <input id="mentalHealthStandardCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="mhExtLabel">Psykolog 90 min / gruppe ≥3t (664 kr)</span>
+              <input id="mentalHealthExtendedCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="physioLabel">Fysioterapi 20 min (144 kr)</span>
+              <input id="physioCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="physioExtLabel">Fysio tillegg per 10 min (46 kr)</span>
+              <input id="physioExtra10MinCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="manualLabel">Manuellterapi 20 min (188 kr)</span>
+              <input id="manualTherapyCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="manualExtLabel">Manuell tillegg per 10 min (68 kr)</span>
+              <input id="manualExtra10MinCountIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field span-2">
+              <span data-text="travelQualLabel">Godkjent pasientreise (kr, ≤171/vei)</span>
+              <input id="patientTravelQualifyingNokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="nonQualDetails" class="sub-panel">
+          <summary data-text="nonQualSectionTitle">Egenbetaling som ikke teller mot frikort</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="materiellLabel">Materiell / bandasje hos lege (kr)</span>
+              <input id="materiellNokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="whiteRxLabel">Hvit resept / mellomlegg trinnpris (kr)</span>
+              <input id="whitePrescriptionNokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="noShowLabel">Ikke møtt-gebyr (kr)</span>
+              <input id="noShowFeeNokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="dentalLabel">Ordinær tannbehandling (kr)</span>
+              <input id="routineDentalNokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="freeChoiceTravelLabel">Fritt behandlingsvalg reise (≤400 kr)</span>
+              <input id="freeChoiceTravelNokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="otherNonQualLabel">Privat uten avtale / mammografi (kr)</span>
+              <input id="otherNonQualifyingNokIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">2026-regler (folketrygdloven § 5-3, FOR-2020-12-18-2990, blåreseptforskriften § 8). Taket er 3 278 kr. Overbetalte godkjente egenandeler refunderes automatisk uten minstegrense. Planlagte besøk eller besøk etter mottatt frikort frafalles (ikke kontantrefusjon).</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Angre</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Hjelp, offisielle kilder og personvern</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section class="pref-row">
+        <label for="language" data-text="languageLabel">Språk / Language</label>
+        <select id="language">
+          <option value="nb">Norsk bokmål (nb)</option>
+          <option value="en">English (en)</option>
+        </select>
+      </section>
+      <section>
+        <h3 data-text="sourcesHeading">Offisielle norske kilder (2026)</h3>
+        <p data-text="sourcesBody">Folketrygdloven § 5-3 og § 5-25; Forskrift om egenandelstak (FOR-2020-12-18-2990); Blåreseptforskriften § 8 (60 % / maks 400 kr per utlevering fra 1.1.2026); Helsedirektoratets rundskriv til § 5-3 og takster ved poliklinikk (443/387 kr); Regjeringen og Helfo (utvidelse til under 18 år fra 1.8.2026); Helsenorge takster 2026.</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Presisjon, refusjon og avgrensninger</h3>
+        <p data-text="assumptionsBody">Alle beregninger bruker eksakte heltallsøre (BigInt). Blå resept beregnes per utlevering på godkjent trinnprisgrunnlag. Utgifter som ikke teller (materiell, hvit resept, ikke møtt, fritt valg reise, ordinær tannlege) frafalles ikke av frikort. Unntak som tannhelse punkt 5–6, opptreningsinstitusjon, logoped, smittevern, svangerskapskontroll og EØS-refusjon er utenfor omfanget.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Lagre tall lokalt på denne enheten (av som standard)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Lagre på denne enheten</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Slett lagrede data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Oppdateringer og offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Oppdater app</button>
+        <p data-text="browserUpdates">Appen sjekker etter oppdateringer når du er tilkoblet.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="no-frikort-offline.html" data-text="downloadOffline">Last ned offline HTML</a>
+        <p data-text="downloadHelp">Lagre én frittstående HTML-fil som fungerer helt uten nett.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=no-frikort" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

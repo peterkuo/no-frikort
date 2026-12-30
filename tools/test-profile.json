@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "挪威 2026 醫療自付額上限 Frikort（NOK 3,278）、藍處方改革（60% / 單次上限 NOK 400）、2026-08-01 未滿 18 歲免付擴大、滿 26 歲當年度精神醫療免付、最低年金藍處方免付、職傷 § 5-25 免付、已付款現金退款與持卡後免繳分流、以及非合格自付費用之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "no-frikort-2026",
+      "name": "輸入出生年度、年齡區段與 2026-08-01 前後期間、既有已付額與付款狀態、GP／醫院門診／精神醫療／物理治療／交通／藍處方單筆與非合格支出，即時核對 Frikort 進度、自動退款、免繳額與 CSV/A4 匯出",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見距 Frikort 上限餘額、實際合格自付額與自動退款／免繳分流摘要",
+          "fallback": "保留完整數值輸入、快速情境與純文字複製區",
+          "reason": "挪威居民於手機快速試算 2026 Frikort 進度與藍處方自付額"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、雙語切換（nb/en）、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 費率、藍處方單次上限、2026-08-01 未滿 18 歲免付與非合格自付分離"
+        }
+      ]
+    }
+  ]
+}

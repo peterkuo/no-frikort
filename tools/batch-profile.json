@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "NO-FRIKORT-AMOUNT: Strict NOK integer-øre parser (2 decimals, ungrouped, unsigned, 0.00..50,000.00)",
+      "regional": true
+    },
+    "priorYtdPaidField": {
+      "kind": "field",
+      "basis": "Folketrygdloven § 5-3: Prior YTD paid qualifying co-payments accepts 0.00..50,000.00 NOK",
+      "regional": true
+    },
+    "birthYearField": {
+      "kind": "field",
+      "basis": "Calendar-year <= 26 mental health exemption: birthYear accepts integer 1900..2026",
+      "regional": true
+    },
+    "gpSpecDayCountField": {
+      "kind": "field",
+      "basis": "Helsenorge 2026 GP specialist daytime tariff (NOK 235): accepts integer 0..200",
+      "regional": true
+    },
+    "outpatientSomaticCountField": {
+      "kind": "field",
+      "basis": "Helsedirektoratet 2026 hospital somatic outpatient tariff (NOK 443): accepts integer 0..200",
+      "regional": true
+    },
+    "mentalHealthStandardCountField": {
+      "kind": "field",
+      "basis": "Helsenorge 2026 mental health / psychologist tariff (NOK 443): accepts integer 0..200",
+      "regional": true
+    },
+    "physioCountField": {
+      "kind": "field",
+      "basis": "Helsenorge 2026 contract physiotherapy 20 min tariff (NOK 144): accepts integer 0..200",
+      "regional": true
+    },
+    "blaaDispensing1Field": {
+      "kind": "field",
+      "basis": "Blåreseptforskriften § 8 (2026): Individual dispensing reimbursable base accepts 0.00..50,000.00 NOK",
+      "regional": true
+    },
+    "patientTravelQualifyingField": {
+      "kind": "field",
+      "basis": "Pasientreiser 2026: Actual approved qualifying travel co-payment accepts 0.00..50,000.00 NOK",
+      "regional": true
+    },
+    "ageBandEnumField": {
+      "kind": "field",
+      "basis": "Age exemption band enum accepts adult_18_plus, age_16_17, under_16",
+      "regional": true
+    },
+    "servicePeriodEnumField": {
+      "kind": "field",
+      "basis": "2026-08-01 <18 exemption transition enum accepts post_2026_08_01, pre_2026_08_01",
+      "regional": true
+    },
+    "frikortCap3278Cliff": {
+      "kind": "boundary",
+      "basis": "FOR-2020-12-18-2990: 2026 annual cap cliff at NOK 3,277 (1 left) / 3,278 (reached, 0 refund) / 3,279 (1 refund)",
+      "regional": true
+    },
+    "blaaCap66667Cliff": {
+      "kind": "boundary",
+      "basis": "Blåreseptforskriften § 8 (2026): 60% per-transaction cap cliff at NOK 666.00 (399.60) / 666.67 (400.00) / 667.00 (400.00)",
+      "regional": true
+    },
+    "mentalHealth26CalendarYearCliff": {
+      "kind": "boundary",
+      "basis": "Helfo <= 26 calendar-year mental health exemption cliff: birthYear 1999 (turns 27 -> payable) vs 2000 (turns 26 -> exempt)",
+      "regional": true
+    },
+    "aug1Under18Transition": {
+      "kind": "boundary",
+      "basis": "Regjeringen/Helfo 2026-08-01 non-retroactive <18 expansion: 17yo GP 179 NOK pre-Aug-1 vs 0 NOK post-Aug-1",
+      "regional": true
+    }
+  }
+}

@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "no-frikort",
+  "cases": [
+    {
+      "id": "no-01-routine-adult-below-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Folketrygdloven-5-3",
+        "FOR-2020-12-18-2990",
+        "Blaaresept-8-2026",
+        "Helsenorge-2026"
+      ],
+      "derivation": [
+        "Adult below cap: 3×235 (705) + 2×64 (128) + 60%×500 (300) + min(60%×900,400) (400) = 1,533.00 NOK; remaining = 3,278 - 1,533 = 1,745.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "servicePeriod": "post_2026_08_01",
+        "isMinstepensjonist": "0",
+        "yrkesskadeExempt": "0",
+        "priorYtdPaidNok": "0.00",
+        "alreadyHoldsFrikort": "0",
+        "newVisitsPaymentMode": "paid",
+        "gpSpecDayCount": "3",
+        "labTestCount": "2",
+        "blaaDispensing1Nok": "500.00",
+        "blaaDispensing2Nok": "900.00"
+      },
+      "expected": {
+        "totalQualifyingBeforeCapOre": "153300",
+        "frikortReached": false,
+        "remainingToFrikortOre": "174500",
+        "effectiveQualifyingOutOfPocketOre": "153300",
+        "automaticCashRefundOre": "0",
+        "waivedAfterCapOre": "0",
+        "nonQualifyingTotalOre": "0",
+        "grandTotalOutOfPocketOre": "153300"
+      }
+    },
+    {
+      "id": "no-02-exceeds-cap-paid-refund",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Folketrygdloven-5-3",
+        "FOR-2020-12-18-2990",
+        "Helsedirektoratet-Poliklinikk-2026"
+      ],
+      "derivation": [
+        "Paid mode over cap: 4×443 (1,772) + 2×387 (774) + 3×400 (1,200) + 2×144 (288) = 4,034.00 NOK -> cap 3,278.00, cash refund 756.00, waived 0"
+      ],
+      "input": {
+        "birthYear": "1980",
+        "ageBand": "adult_18_plus",
+        "servicePeriod": "post_2026_08_01",
+        "newVisitsPaymentMode": "paid",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "outpatientSomaticCount": "4",
+        "hospitalImagingCount": "2",
+        "physioCount": "2",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00",
+        "blaaCappedCount": "3"
+      },
+      "expected": {
+        "totalQualifyingBeforeCapOre": "403400",
+        "frikortReached": true,
+        "remainingToFrikortOre": "0",
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "automaticCashRefundOre": "75600",
+        "waivedAfterCapOre": "0"
+      }
+    },
+    {
+      "id": "no-03-exceeds-cap-planned-waived",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990-s5",
+        "Helsedirektoratet-Frikort-s5"
+      ],
+      "derivation": [
+        "Planned mode over cap: 4,034.00 NOK -> cap 3,278.00, cash refund 0.00, waivedAfterCap 756.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1980",
+        "ageBand": "adult_18_plus",
+        "servicePeriod": "post_2026_08_01",
+        "newVisitsPaymentMode": "planned",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "outpatientSomaticCount": "4",
+        "hospitalImagingCount": "2",
+        "physioCount": "2",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00",
+        "blaaCappedCount": "3"
+      },
+      "expected": {
+        "totalQualifyingBeforeCapOre": "403400",
+        "frikortReached": true,
+        "remainingToFrikortOre": "0",
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "automaticCashRefundOre": "0",
+        "waivedAfterCapOre": "75600",
+        "newPaidOutOfPocketOre": "327800"
+      }
+    },
+    {
+      "id": "no-04-blaa-exact-ore-333-666-1250",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Blaaresept-8-2026",
+        "Helfo-Blaa-2026"
+      ],
+      "derivation": [
+        "Exact integer-øre blå resept: 333×60%=199.80 + 666×60%=399.60 + min(1250×60%,400)=400.00 -> 999.40 NOK"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "333.00",
+        "blaaDispensing2Nok": "666.00",
+        "blaaDispensing3Nok": "1250.00"
+      },
+      "expected": {
+        "blaaPayableOre": "99940",
+        "totalQualifyingBeforeCapOre": "99940",
+        "remainingToFrikortOre": "227860",
+        "frikortReached": false
+      }
+    },
+    {
+      "id": "no-05-blaa-same-tx-500-900-cap-400",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Blaaresept-8-2026",
+        "Helfo-Blaa-2026"
+      ],
+      "derivation": [
+        "Same dispensing transaction 500 + 900 = 1,400.00 -> min(840, 400) = 400.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "1400.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "blaaPayableOre": "40000",
+        "totalQualifyingBeforeCapOre": "40000",
+        "remainingToFrikortOre": "287800"
+      }
+    },
+    {
+      "id": "no-06-blaa-separate-tx-500-900-700",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Blaaresept-8-2026",
+        "Helfo-Blaa-2026"
+      ],
+      "derivation": [
+        "Two separate dispensings 500 (300.00) + 900 (400.00) = 700.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "500.00",
+        "blaaDispensing2Nok": "900.00"
+      },
+      "expected": {
+        "blaaPayableOre": "70000",
+        "totalQualifyingBeforeCapOre": "70000",
+        "remainingToFrikortOre": "257800"
+      }
+    },
+    {
+      "id": "no-07-cap-boundary-3277",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990",
+        "Helsedirektoratet-5-3"
+      ],
+      "derivation": [
+        "Cap boundary 3,277.00 -> remaining 1.00 NOK, not reached, 0 refund"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "3277.00",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "frikortReached": false,
+        "remainingToFrikortOre": "100",
+        "effectiveQualifyingOutOfPocketOre": "327700",
+        "automaticCashRefundOre": "0",
+        "waivedAfterCapOre": "0"
+      }
+    },
+    {
+      "id": "no-08-cap-boundary-3278-exact",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990",
+        "Helsedirektoratet-5-3"
+      ],
+      "derivation": [
+        "Cap boundary exact 3,278.00 -> frikortReached=true, remaining 0, refund 0"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "3278.00",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "frikortReached": true,
+        "remainingToFrikortOre": "0",
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "automaticCashRefundOre": "0",
+        "waivedAfterCapOre": "0"
+      }
+    },
+    {
+      "id": "no-09-cap-boundary-3279-refund-1",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990",
+        "Helsedirektoratet-5-3"
+      ],
+      "derivation": [
+        "Cap boundary 3,279.00 -> frikortReached=true, refund 1.00 NOK (no minimum threshold since 2022)"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "3279.00",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "frikortReached": true,
+        "remainingToFrikortOre": "0",
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "automaticCashRefundOre": "100",
+        "waivedAfterCapOre": "0"
+      }
+    },
+    {
+      "id": "no-10-already-holds-frikort-443-waived",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990-s5",
+        "Helsedirektoratet-Frikort-s5"
+      ],
+      "derivation": [
+        "Already holds Frikort + 443 outpatient visit -> 0 new payment, 0 refund, 443.00 NOK waived"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "3278.00",
+        "alreadyHoldsFrikort": "1",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "outpatientSomaticCount": "1",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "frikortReached": true,
+        "newPaidOutOfPocketOre": "0",
+        "automaticCashRefundOre": "0",
+        "waivedAfterCapOre": "44300",
+        "effectiveQualifyingOutOfPocketOre": "327800"
+      }
+    },
+    {
+      "id": "no-11-already-holds-frikort-prior-overpay",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990-s5"
+      ],
+      "derivation": [
+        "Already holds Frikort with prior overpayment 3,378 (+100 refund) + 1 outpatient 443 waived"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "3378.00",
+        "alreadyHoldsFrikort": "1",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "outpatientSomaticCount": "1",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "frikortReached": true,
+        "newPaidOutOfPocketOre": "0",
+        "automaticCashRefundOre": "10000",
+        "waivedAfterCapOre": "44300",
+        "effectiveQualifyingOutOfPocketOre": "327800"
+      }
+    },
+    {
+      "id": "no-12-travel-approved-90-free-choice-400",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Helsenorge-Pasientreiser-2026"
+      ],
+      "derivation": [
+        "Actual approved travel 90 counts (90.00); free-choice cross-region travel 400 counts 0 toward Frikort (400.00 non-qualifying)"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "patientTravelQualifyingNok": "90.00",
+        "freeChoiceTravelNok": "400.00",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "travelPayableOre": "9000",
+        "totalQualifyingBeforeCapOre": "9000",
+        "remainingToFrikortOre": "318800",
+        "nonQualifyingTotalOre": "40000",
+        "grandTotalOutOfPocketOre": "49000"
+      }
+    },
+    {
+      "id": "no-13-non-qualifying-separation-full",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Helsenorge-Frikort-2026",
+        "Helsenorge-Pasientreiser-2026"
+      ],
+      "derivation": [
+        "Prior 3,000 + 2×179 (358) + approved travel 90 = 3,448 (refund 170) + non-qualifying 2,750 -> grand total 6,028.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "3000.00",
+        "gpDayCount": "2",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "patientTravelQualifyingNok": "90.00",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00",
+        "materiellNok": "150.00",
+        "whitePrescriptionNok": "600.00",
+        "noShowFeeNok": "400.00",
+        "routineDentalNok": "1200.00",
+        "freeChoiceTravelNok": "400.00"
+      },
+      "expected": {
+        "totalQualifyingBeforeCapOre": "344800",
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "automaticCashRefundOre": "17000",
+        "nonQualifyingTotalOre": "275000",
+        "grandTotalOutOfPocketOre": "602800"
+      }
+    },
+    {
+      "id": "no-14-youth-17-pre-aug1-gp-179",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-07-31",
+      "sourceRefs": [
+        "Regjeringen-Under18-2026",
+        "Helfo-Under18-2026"
+      ],
+      "derivation": [
+        "17yo on 2026-07-31 (pre-Aug-1) pays 179.00 NOK for GP daytime (non-retroactive)"
+      ],
+      "input": {
+        "birthYear": "2009",
+        "ageBand": "age_16_17",
+        "servicePeriod": "pre_2026_08_01",
+        "gpDayCount": "1",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "isGenerallyExempt": false,
+        "gpPayableOre": "17900",
+        "totalQualifyingBeforeCapOre": "17900",
+        "remainingToFrikortOre": "309900",
+        "exemptionSavingsOre": "0"
+      }
+    },
+    {
+      "id": "no-15-youth-17-post-aug1-gp-0",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-08-01",
+      "sourceRefs": [
+        "Regjeringen-Under18-2026",
+        "Helfo-Under18-2026"
+      ],
+      "derivation": [
+        "17yo on 2026-08-01 (post-Aug-1) pays 0.00 NOK for GP daytime (179.00 saved)"
+      ],
+      "input": {
+        "birthYear": "2009",
+        "ageBand": "age_16_17",
+        "servicePeriod": "post_2026_08_01",
+        "gpDayCount": "1",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "isGenerallyExempt": true,
+        "gpPayableOre": "0",
+        "totalQualifyingBeforeCapOre": "0",
+        "remainingToFrikortOre": "327800",
+        "exemptionSavingsOre": "17900"
+      }
+    },
+    {
+      "id": "no-16-youth-17-pre-aug1-mental-health-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "Helfo-Under18-2026",
+        "Helsenorge-Psykolog-2026"
+      ],
+      "derivation": [
+        "17yo pre-Aug-1: GP 179 payable, mental health 443 exempt under <=26 calendar-year rule"
+      ],
+      "input": {
+        "birthYear": "2009",
+        "ageBand": "age_16_17",
+        "servicePeriod": "pre_2026_08_01",
+        "gpDayCount": "1",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "mentalHealthStandardCount": "1",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "isGenerallyExempt": false,
+        "isMentalHealthYouthExempt": true,
+        "gpPayableOre": "17900",
+        "mentalHealthPayableOre": "0",
+        "totalQualifyingBeforeCapOre": "17900",
+        "exemptionSavingsOre": "44300"
+      }
+    },
+    {
+      "id": "no-17-young-adult-born-2000-mh-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Helsenorge-Psykolog-2026",
+        "Helfo-Under18-2026"
+      ],
+      "derivation": [
+        "Born 2000 (turns 26 in 2026): 4×443 + 1×664 = 2,436 exempt; 2×235 GP spec = 470 payable"
+      ],
+      "input": {
+        "birthYear": "2000",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "2",
+        "labTestCount": "0",
+        "mentalHealthStandardCount": "4",
+        "mentalHealthExtendedCount": "1",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "turningAgeIn2026": "26",
+        "isMentalHealthYouthExempt": true,
+        "mentalHealthPayableOre": "0",
+        "gpPayableOre": "47000",
+        "totalQualifyingBeforeCapOre": "47000",
+        "exemptionSavingsOre": "243600",
+        "remainingToFrikortOre": "280800"
+      }
+    },
+    {
+      "id": "no-18-adult-born-1999-mh-payable",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-02-15",
+      "sourceRefs": [
+        "Helsenorge-Psykolog-2026",
+        "Helfo-Under18-2026"
+      ],
+      "derivation": [
+        "Born 1999 (turns 27 in 2026, even before birthday): NOT exempt for mental health -> 2,436 + 470 = 2,906.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1999",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "2",
+        "labTestCount": "0",
+        "mentalHealthStandardCount": "4",
+        "mentalHealthExtendedCount": "1",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "turningAgeIn2026": "27",
+        "isMentalHealthYouthExempt": false,
+        "mentalHealthPayableOre": "243600",
+        "totalQualifyingBeforeCapOre": "290600",
+        "exemptionSavingsOre": "0",
+        "remainingToFrikortOre": "37200"
+      }
+    },
+    {
+      "id": "no-19-minstepensjonist-blaa-exempt-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Blaaresept-8-2026",
+        "FOR-2020-12-18-2990"
+      ],
+      "derivation": [
+        "Minstepensjonist: 8×400 blå exempt (3,200 saved); 5×357 (1,785) + 4×443 (1,772) = 3,557 -> refund 279.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1955",
+        "ageBand": "adult_18_plus",
+        "isMinstepensjonist": "1",
+        "newVisitsPaymentMode": "paid",
+        "gpSpecDayCount": "0",
+        "gpSpecEveningCount": "5",
+        "labTestCount": "0",
+        "outpatientSomaticCount": "4",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00",
+        "blaaCappedCount": "8"
+      },
+      "expected": {
+        "blaaPayableOre": "0",
+        "totalQualifyingBeforeCapOre": "355700",
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "automaticCashRefundOre": "27900",
+        "exemptionSavingsOre": "320000"
+      }
+    },
+    {
+      "id": "no-20-yrkesskade-full-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Folketrygdloven-5-25",
+        "Helsenorge-Yrkesskade"
+      ],
+      "derivation": [
+        "NAV-approved yrkesskade § 5-25 + Helfo-approved meds: 4×235 + 3×144 + 2×400 = 2,172.00 exempt -> 0 payable"
+      ],
+      "input": {
+        "birthYear": "1982",
+        "ageBand": "adult_18_plus",
+        "yrkesskadeExempt": "1",
+        "gpSpecDayCount": "4",
+        "labTestCount": "0",
+        "physioCount": "3",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00",
+        "blaaCappedCount": "2"
+      },
+      "expected": {
+        "isGenerallyExempt": true,
+        "totalQualifyingBeforeCapOre": "0",
+        "effectiveQualifyingOutOfPocketOre": "0",
+        "exemptionSavingsOre": "217200"
+      }
+    },
+    {
+      "id": "no-21-child-under-16-pre-aug1-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990",
+        "Helsenorge-Frikort-2026"
+      ],
+      "derivation": [
+        "Under-16 child exempt full year 2026 even pre-Aug-1: 4×179 + 2×443 + 3×400 = 2,802.00 saved"
+      ],
+      "input": {
+        "birthYear": "2015",
+        "ageBand": "under_16",
+        "servicePeriod": "pre_2026_08_01",
+        "gpDayCount": "4",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "outpatientSomaticCount": "2",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00",
+        "blaaCappedCount": "3"
+      },
+      "expected": {
+        "isGenerallyExempt": true,
+        "totalQualifyingBeforeCapOre": "0",
+        "exemptionSavingsOre": "280200"
+      }
+    },
+    {
+      "id": "no-22-physio-manual-extra-time-gp-xray",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Helsenorge-Fysio-2026",
+        "Helsenorge-Lege-2026"
+      ],
+      "derivation": [
+        "4×144 (576) + 4×46 (184) + 3×188 (564) + 3×68 (204) + 1×287 (287) = 1,815.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1978",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "gpXrayCount": "1",
+        "physioCount": "4",
+        "physioExtra10MinCount": "4",
+        "manualTherapyCount": "3",
+        "manualExtra10MinCount": "3",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "gpPayableOre": "28700",
+        "physioPayableOre": "152800",
+        "totalQualifyingBeforeCapOre": "181500",
+        "remainingToFrikortOre": "146300"
+      }
+    },
+    {
+      "id": "no-23-small-refund-51-no-min-threshold",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Helsedirektoratet-5-3"
+      ],
+      "derivation": [
+        "Prior 3,150 + 1×179 = 3,329.00 -> 51.00 NOK refunded in full (NOK 200 minimum abolished 2022-01-01)"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "3150.00",
+        "gpDayCount": "1",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "totalQualifyingBeforeCapOre": "332900",
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "automaticCashRefundOre": "5100"
+      }
+    },
+    {
+      "id": "no-24-gp-evening-and-spec-evening",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Helsenorge-Lege-2026"
+      ],
+      "derivation": [
+        "2×301 (602) + 2×357 (714) = 1,316.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "gpEveningCount": "2",
+        "gpSpecDayCount": "0",
+        "gpSpecEveningCount": "2",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "gpPayableOre": "131600",
+        "totalQualifyingBeforeCapOre": "131600",
+        "remainingToFrikortOre": "196200"
+      }
+    },
+    {
+      "id": "no-25-blaa-666-67-exact-cap-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Blaaresept-8-2026"
+      ],
+      "derivation": [
+        "666.65×60%=399.99 + min(666.67×60%,400)=400.00 -> 799.99 NOK"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "666.65",
+        "blaaDispensing2Nok": "666.67"
+      },
+      "expected": {
+        "blaaPayableOre": "79999",
+        "totalQualifyingBeforeCapOre": "79999",
+        "remainingToFrikortOre": "247801"
+      }
+    },
+    {
+      "id": "no-26-blaa-zero-dispensing",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "Blaaresept-8-2026"
+      ],
+      "derivation": [
+        "All blå resept dispensings 0.00 -> 0.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "blaaPayableOre": "0",
+        "totalQualifyingBeforeCapOre": "0",
+        "remainingToFrikortOre": "327800"
+      }
+    },
+    {
+      "id": "no-27-planned-with-prior-overpay-split",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990-s5"
+      ],
+      "derivation": [
+        "Prior paid 3,378 (100 cash refund) + planned outpatient 443 -> 100 cash refund, 443 waivedAfterCap, 0 new out-of-pocket"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "3378.00",
+        "newVisitsPaymentMode": "planned",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "outpatientSomaticCount": "1",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "automaticCashRefundOre": "10000",
+        "waivedAfterCapOre": "44300",
+        "newPaidOutOfPocketOre": "0"
+      }
+    },
+    {
+      "id": "no-28-all-zeros-clean-start",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990"
+      ],
+      "derivation": [
+        "Jan 1 clean start: 0 spent, 3,278 remaining, 0% progress"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "totalQualifyingBeforeCapOre": "0",
+        "remainingToFrikortOre": "327800",
+        "progressPctTenths": "0",
+        "frikortReached": false
+      }
+    },
+    {
+      "id": "no-29-hospital-somatic-and-imaging-combo",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "Helsedirektoratet-Poliklinikk-2026"
+      ],
+      "derivation": [
+        "Dec 31 last day of 2026: 3×443 (1,329) + 3×387 (1,161) = 2,490.00 NOK, remaining 788.00 NOK"
+      ],
+      "input": {
+        "birthYear": "1970",
+        "ageBand": "adult_18_plus",
+        "gpSpecDayCount": "0",
+        "labTestCount": "0",
+        "outpatientSomaticCount": "3",
+        "hospitalImagingCount": "3",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "hospitalSomaticPayableOre": "249000",
+        "totalQualifyingBeforeCapOre": "249000",
+        "remainingToFrikortOre": "78800",
+        "frikortReached": false
+      }
+    },
+    {
+      "id": "no-30-already-holds-frikort-zero-prior-default-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "no-frikort-2026",
+      "evaluationDate": "2026-10-01",
+      "sourceRefs": [
+        "FOR-2020-12-18-2990-s5"
+      ],
+      "derivation": [
+        "alreadyHoldsFrikort=1 with priorYtdPaidNok=0 + 2×235 GP spec (470) -> cap basis 3,278, 0 refund, 470 waived"
+      ],
+      "input": {
+        "birthYear": "1985",
+        "ageBand": "adult_18_plus",
+        "priorYtdPaidNok": "0.00",
+        "alreadyHoldsFrikort": "1",
+        "gpSpecDayCount": "2",
+        "labTestCount": "0",
+        "blaaDispensing1Nok": "0.00",
+        "blaaDispensing2Nok": "0.00"
+      },
+      "expected": {
+        "frikortReached": true,
+        "effectiveQualifyingOutOfPocketOre": "327800",
+        "newPaidOutOfPocketOre": "0",
+        "automaticCashRefundOre": "0",
+        "waivedAfterCapOre": "47000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "5000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,000.00",
+        null
+      ],
+      "extra": [
+        [
+          "500.00",
+          50000
+        ],
+        [
+          "666.67",
+          66667
+        ],
+        [
+          "1,000.00",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "10.999",
+          null
+        ],
+        [
+          "50000.01",
+          null
+        ]
+      ],
+      "basis": "NO-FRIKORT-AMOUNT: Strict NOK integer-øre parser (2 decimals, ungrouped, unsigned, 0.00..50,000.00)"
+    },
+    "fields": {
+      "priorYtdPaidField": {
+        "field": "priorYtdPaidNok",
+        "outputId": "remainingToFrikortOre",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "1000.00",
+          74500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ],
+          [
+            "100.123",
+            null
+          ]
+        ],
+        "basis": "Folketrygdloven § 5-3: Prior YTD paid qualifying co-payments accepts 0.00..50,000.00 NOK"
+      },
+      "birthYearField": {
+        "field": "birthYear",
+        "outputId": "turningAgeIn2026",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "1985",
+          41
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "1899",
+            null
+          ],
+          [
+            "2027",
+            null
+          ],
+          [
+            "1985.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Calendar-year <= 26 mental health exemption: birthYear accepts integer 1900..2026"
+      },
+      "gpSpecDayCountField": {
+        "field": "gpSpecDayCount",
+        "outputId": "gpPayableOre",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "3",
+          83300
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "201",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Helsenorge 2026 GP specialist daytime tariff (NOK 235): accepts integer 0..200"
+      },
+      "outpatientSomaticCountField": {
+        "field": "outpatientSomaticCount",
+        "outputId": "hospitalSomaticPayableOre",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "2",
+          88600
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "201",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Helsedirektoratet 2026 hospital somatic outpatient tariff (NOK 443): accepts integer 0..200"
+      },
+      "mentalHealthStandardCountField": {
+        "field": "mentalHealthStandardCount",
+        "outputId": "mentalHealthPayableOre",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "2",
+          88600
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "201",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Helsenorge 2026 mental health / psychologist tariff (NOK 443): accepts integer 0..200"
+      },
+      "physioCountField": {
+        "field": "physioCount",
+        "outputId": "physioPayableOre",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "2",
+          28800
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "201",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Helsenorge 2026 contract physiotherapy 20 min tariff (NOK 144): accepts integer 0..200"
+      },
+      "blaaDispensing1Field": {
+        "field": "blaaDispensing1Nok",
+        "outputId": "blaaPayableOre",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "500.00",
+          70000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ],
+          [
+            "500.555",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Blåreseptforskriften § 8 (2026): Individual dispensing reimbursable base accepts 0.00..50,000.00 NOK"
+      },
+      "patientTravelQualifyingField": {
+        "field": "patientTravelQualifyingNok",
+        "outputId": "travelPayableOre",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "171.00",
+          17100
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ],
+          [
+            "10.123",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "Pasientreiser 2026: Actual approved qualifying travel co-payment accepts 0.00..50,000.00 NOK"
+      },
+      "ageBandEnumField": {
+        "field": "ageBand",
+        "outputId": "isGenerallyExempt",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "adult_18_plus",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "child",
+            null
+          ],
+          [
+            "senior",
+            null
+          ],
+          [
+            "20",
+            null
+          ]
+        ],
+        "basis": "Age exemption band enum accepts adult_18_plus, age_16_17, under_16"
+      },
+      "servicePeriodEnumField": {
+        "field": "servicePeriod",
+        "outputId": "isGenerallyExempt",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "post_2026_08_01",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2025",
+            null
+          ],
+          [
+            "mid_year",
+            null
+          ],
+          [
+            "unknown",
+            null
+          ]
+        ],
+        "basis": "2026-08-01 <18 exemption transition enum accepts post_2026_08_01, pre_2026_08_01"
+      }
+    },
+    "boundaries": {
+      "frikortCap3278Cliff": {
+        "field": "priorYtdPaidNok",
+        "outputId": "automaticCashRefundOre",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "priorYtdPaidNok": "3277.00",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "priorYtdPaidNok": "3278.00",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "priorYtdPaidNok": "3279.00",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          100
+        ],
+        "basis": "FOR-2020-12-18-2990: 2026 annual cap cliff at NOK 3,277 (1 left) / 3,278 (reached, 0 refund) / 3,279 (1 refund)"
+      },
+      "blaaCap66667Cliff": {
+        "field": "blaaDispensing1Nok",
+        "outputId": "blaaPayableOre",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "666.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          39960
+        ],
+        "at": [
+          {
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "666.67",
+            "blaaDispensing2Nok": "0.00"
+          },
+          40000
+        ],
+        "after": [
+          {
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "667.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          40000
+        ],
+        "basis": "Blåreseptforskriften § 8 (2026): 60% per-transaction cap cliff at NOK 666.00 (399.60) / 666.67 (400.00) / 667.00 (400.00)"
+      },
+      "mentalHealth26CalendarYearCliff": {
+        "field": "birthYear",
+        "outputId": "mentalHealthPayableOre",
+        "evaluationDate": "2026-02-15",
+        "before": [
+          {
+            "birthYear": "1999",
+            "ageBand": "adult_18_plus",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "mentalHealthStandardCount": "1",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          44300
+        ],
+        "at": [
+          {
+            "birthYear": "2000",
+            "ageBand": "adult_18_plus",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "mentalHealthStandardCount": "1",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "birthYear": "2001",
+            "ageBand": "adult_18_plus",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "mentalHealthStandardCount": "1",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          0
+        ],
+        "basis": "Helfo <= 26 calendar-year mental health exemption cliff: birthYear 1999 (turns 27 -> payable) vs 2000 (turns 26 -> exempt)"
+      },
+      "aug1Under18Transition": {
+        "field": "servicePeriod",
+        "outputId": "gpPayableOre",
+        "evaluationDate": "2026-08-01",
+        "before": [
+          {
+            "birthYear": "2009",
+            "ageBand": "age_16_17",
+            "servicePeriod": "pre_2026_08_01",
+            "gpDayCount": "1",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          17900
+        ],
+        "at": [
+          {
+            "birthYear": "2009",
+            "ageBand": "age_16_17",
+            "servicePeriod": "post_2026_08_01",
+            "gpDayCount": "1",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "birthYear": "2009",
+            "ageBand": "age_16_17",
+            "servicePeriod": "post_2026_08_01",
+            "gpDayCount": "2",
+            "gpSpecDayCount": "0",
+            "labTestCount": "0",
+            "blaaDispensing1Nok": "0.00",
+            "blaaDispensing2Nok": "0.00"
+          },
+          0
+        ],
+        "basis": "Regjeringen/Helfo 2026-08-01 non-retroactive <18 expansion: 17yo GP 179 NOK pre-Aug-1 vs 0 NOK post-Aug-1"
+      }
+    }
+  }
+}

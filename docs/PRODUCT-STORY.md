@@ -1,0 +1,3 @@
+# PRODUCT-STORY — `no-frikort`
+
+Norway's **Frikort for helsetjenester** protects residents from high annual out-of-pocket medical costs once qualifying co-payments reach **NOK 3,278** (2026). In 2026, two major reforms affect households: the **1 January 2026 *blå resept* overhaul** (60% co-payment, NOK 400 cap per dispensing transaction) and the **1 August 2026 expansion** exempting all 16- and 17-year-olds from general co-payments. `no-frikort` gives Norwegian residents and expats a fast, 100% offline, bilingual (`nb`/`en`) calculator with exact øre arithmetic, clear separation between paid cash refunds and post-cap waivers, and transparent tracking of non-qualifying expenses.

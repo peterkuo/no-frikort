@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "no-frikort",
+  "probes": [
+    { "id": "amountInput", "kind": "amount", "field": "priorYtdPaidNok" },
+    { "id": "priorYtdPaidField", "kind": "field", "field": "priorYtdPaidNok" },
+    { "id": "birthYearField", "kind": "field", "field": "birthYear" },
+    { "id": "gpSpecDayCountField", "kind": "field", "field": "gpSpecDayCount" },
+    { "id": "outpatientSomaticCountField", "kind": "field", "field": "outpatientSomaticCount" },
+    { "id": "mentalHealthStandardCountField", "kind": "field", "field": "mentalHealthStandardCount" },
+    { "id": "physioCountField", "kind": "field", "field": "physioCount" },
+    { "id": "blaaDispensing1Field", "kind": "field", "field": "blaaDispensing1Nok" },
+    { "id": "patientTravelQualifyingField", "kind": "field", "field": "patientTravelQualifyingNok" },
+    { "id": "ageBandEnumField", "kind": "field", "field": "ageBand" },
+    { "id": "servicePeriodEnumField", "kind": "field", "field": "servicePeriod" },
+    { "id": "frikortCap3278Cliff", "kind": "boundary", "field": "priorYtdPaidNok" },
+    { "id": "blaaCap66667Cliff", "kind": "boundary", "field": "blaaDispensing1Nok" },
+    { "id": "mentalHealth26CalendarYearCliff", "kind": "boundary", "field": "birthYear" },
+    { "id": "aug1Under18Transition", "kind": "boundary", "field": "servicePeriod" }
+  ]
+}
