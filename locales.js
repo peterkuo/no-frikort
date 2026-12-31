@@ -131,7 +131,8 @@ const messages = {
     errHoldsFrikortPrior: 'Tidligere betalt beløp kan ikke være mellom 0 og 3 278 kr når du allerede har frikort.',
     errOutOfWindow: '2026-regelverket er utløpt (etter 31.12.2026). Kontroller nye satser på helsenorge.no.',
     errCorruptStorage: 'Lagrede data kunne ikke leses. Tilbakestill lagrede data i banneret over.',
-    errInvalidHash: 'Delingslenken inneholder ugyldige parametere. Endre et felt eller trykk Nullstill.'
+    errInvalidHash: 'Delingslenken inneholder ugyldige parametere. Endre et felt eller trykk Nullstill.',
+    author: "TaiOne høres ut som Taiwan. Hvis disse små verktøyene gjør dagen din litt enklere, håper jeg de bringer Taiwan litt nærmere hjertet ditt."
   },
   en: {
     appTitle: 'Norway Frikort & Co-Payment Cap',
@@ -263,7 +264,8 @@ const messages = {
     errHoldsFrikortPrior: 'Prior YTD paid cannot be between NOK 0 and NOK 3,278 when already holding Frikort.',
     errOutOfWindow: '2026 statutory window has ended (after 31 Dec 2026). Check helsenorge.no for current rates.',
     errCorruptStorage: 'Saved data could not be read. Reset saved data in the banner above.',
-    errInvalidHash: 'Shared link contains invalid parameters. Edit any field or click Reset.'
+    errInvalidHash: 'Shared link contains invalid parameters. Edit any field or click Reset.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
