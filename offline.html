@@ -11,7 +11,7 @@
   <meta property="og:description" content="Exact BigInt integer-øre 2026 Norway Frikort calculator (NOK 3,278 cap, Blå resept 60% / NOK 400, 1 Aug 2026 <18 exemption, paid refund vs post-cap waiver) 100% offline.">
   <title>Frikort- og egenandelskalkulator (2026)</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hnBZrZit3NVu48F1hQMFDUXztrLtw1XL/ktHq3KHeBw='; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-WRJNwc4AyxngcZvGhuCS0p96AQVYe0CY9b3eOo+DnYY=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-rlkr9CQd8Znm4uXe/zsTxDJOVAYlCsZVE8e798V3khE=' 'sha256-PrZYbTYvxq4MsAv8n3YyjYfXjjbPW2LMx8+Bo+hVfPk=' 'sha256-w3vu6K4lvvjSB8UVCCSd0SILMfBD0skhvR9fwEtKKic='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hnBZrZit3NVu48F1hQMFDUXztrLtw1XL/ktHq3KHeBw='; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-DVoVrhXP3L2v665RcsZB+7Qz3mjEp8qfRYs/K10hIq8=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-rlkr9CQd8Znm4uXe/zsTxDJOVAYlCsZVE8e798V3khE=' 'sha256-PrZYbTYvxq4MsAv8n3YyjYfXjjbPW2LMx8+Bo+hVfPk=' 'sha256-swq1r+9MQJVEcLEgmvIqBVbMRd4ZNcJgOHYP2kCc4z8='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <style>
 :root {
   --bg: #f4f6f8;
@@ -1051,6 +1051,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </div>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -1082,7 +1083,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1219,7 +1220,8 @@ const messages = {
     errOutOfWindow: '2026-regelverket er utløpt (etter 31.12.2026). Kontroller nye satser på helsenorge.no.',
     errCorruptStorage: 'Lagrede data kunne ikke leses. Tilbakestill lagrede data i banneret over.',
     errInvalidHash: 'Delingslenken inneholder ugyldige parametere. Endre et felt eller trykk Nullstill.',
-    author: "TaiOne høres ut som Taiwan. Hvis disse små verktøyene gjør dagen din litt enklere, håper jeg de bringer Taiwan litt nærmere hjertet ditt."
+    author: "TaiOne høres ut som Taiwan. Hvis disse små verktøyene gjør dagen din litt enklere, håper jeg de bringer Taiwan litt nærmere hjertet ditt.",
+    shareApp: "Del denne appen"
   },
   en: {
     appTitle: 'Norway Frikort & Co-Payment Cap',
@@ -1352,7 +1354,8 @@ const messages = {
     errOutOfWindow: '2026 statutory window has ended (after 31 Dec 2026). Check helsenorge.no for current rates.',
     errCorruptStorage: 'Saved data could not be read. Reset saved data in the banner above.',
     errInvalidHash: 'Shared link contains invalid parameters. Edit any field or click Reset.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -11023,6 +11026,20 @@ if (typeof module !== 'undefined' && module.exports) {
       evaluateRuntimeWithDrafts
     };
   }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
