@@ -11,7 +11,7 @@
   <meta property="og:description" content="Exact BigInt integer-øre 2026 Norway Frikort calculator (NOK 3,278 cap, Blå resept 60% / NOK 400, 1 Aug 2026 <18 exemption, paid refund vs post-cap waiver) 100% offline.">
   <title>Frikort- og egenandelskalkulator (2026)</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-JWoQRtdTtMyU0kkWuyobM5w12uhyNOdS2O4wMtay42Y='; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-WRJNwc4AyxngcZvGhuCS0p96AQVYe0CY9b3eOo+DnYY=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-rlkr9CQd8Znm4uXe/zsTxDJOVAYlCsZVE8e798V3khE=' 'sha256-PrZYbTYvxq4MsAv8n3YyjYfXjjbPW2LMx8+Bo+hVfPk=' 'sha256-w3vu6K4lvvjSB8UVCCSd0SILMfBD0skhvR9fwEtKKic='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hnBZrZit3NVu48F1hQMFDUXztrLtw1XL/ktHq3KHeBw='; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-WRJNwc4AyxngcZvGhuCS0p96AQVYe0CY9b3eOo+DnYY=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-rlkr9CQd8Znm4uXe/zsTxDJOVAYlCsZVE8e798V3khE=' 'sha256-PrZYbTYvxq4MsAv8n3YyjYfXjjbPW2LMx8+Bo+hVfPk=' 'sha256-w3vu6K4lvvjSB8UVCCSd0SILMfBD0skhvR9fwEtKKic='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <style>
 :root {
   --bg: #f4f6f8;
@@ -633,6 +633,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .hero-foot-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   .top-actions, .mobile-tabs, .action-bar, .preset-row, .btn-link, .toast, .law-banner, .storage-banner { display: none !important; }
@@ -1061,7 +1082,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
